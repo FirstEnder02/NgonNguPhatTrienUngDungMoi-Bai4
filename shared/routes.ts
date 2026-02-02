@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ProductSchema, ProductQuerySchema } from './schema';
+import { ProductSchema, ProductQuerySchema, insertProductSchema } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -28,7 +28,17 @@ export const api = {
           limit: z.number(),
           totalPages: z.number(),
         }),
+        400: errorSchemas.validation,
         500: errorSchemas.internal,
+      },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/products',
+      input: insertProductSchema,
+      responses: {
+        201: ProductSchema,
+        400: errorSchemas.validation,
       },
     },
   },
